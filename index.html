@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
@@ -10,12 +10,6 @@
 </head>
 
 <body>
-    <header>
-        <div logo>logo</div>
-        <h2>Cadastro de funcionários</h2>
-        <input type="text" placeholder="Digite o ID desejado">
-    </header>
-    <main>
         <aside>
             <button>Funcionários</button>
             <button>Departamentos</button>
@@ -23,16 +17,34 @@
             <button>Diretoria</button>
             <button>Gerencia</button>
         </aside>
-        <section>
-            <img src="variavel" alt="" id="img-funcionario">
-            <button">Alterar</button>
-        </section>
-        <div>
-            <button id="botao-anterior">Anterior</button>
-            <button id="botao-proximo">Proximo</button>
-        </div>
-    </main>
-    <footer>Desnvolvido por ****</footer>
+    
+    <div id="container-main">
+        <header>
+            <div id="logo">logo</div>
+            <h2>Cadastro de funcionários</h2>
+            <input type="text" placeholder="Digite o ID desejado">
+        </header>
+        <main>
+            <section>
+                <div class="container">
+                    <img src="variavel" alt="" id="img-funcionario">
+                    <button">Alterar</button>
+                    <p>ID:1</p>
+                </div>
+                <div id = "informacoes" >
+                    <p>Name</p>
+                    <p>Cargo</p>
+                    <p>Depto</p>
+                    <p>Email</p>
+                </div>
+            </section>
+            <div class="container-button">
+                <button id="botao-anterior">Anterior</button>
+                <button id="botao-proximo">Proximo</button>
+            </div>
+        </main>
+        <footer>Desenvolvido por ****</footer>
+    </div>
 </body>
 
 </html>
