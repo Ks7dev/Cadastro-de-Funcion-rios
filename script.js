@@ -19,10 +19,11 @@ function buscarFuncionario(id) {
             funcionarioDepto.textContent = `Depto: ${funcionario.company.department}`;
             funcionarioEmail.textContent = `Email: ${funcionario.email}`;
             funcionarioId.textContent = `ID: ${funcionario.id}`;
+            idAtual = funcionario.id;
             campoId.value = funcionario.id;
             funcionarioImagem.removeAttribute("src");
-            funcionarioImagem.alt = "";
-            funcionarioImagem.style.visibility = "hidden";
+            funcionarioImagem.alt = "Imagem do funcionário";
+            funcionarioImagem.style.visibility = "visible";
         });
 }
 
@@ -30,10 +31,18 @@ document.querySelector(".container button").addEventListener("click", function (
     buscarFuncionario(idAtual);
 });
 
+document.querySelector("#botao-proximo").addEventListener("click", proximo);
+document.querySelector("#botao-anterior").addEventListener("click", anterior);
+document.querySelector("header input").addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        buscarFuncionario(idAtual);
+    }
+});
+
 buscarFuncionario(idAtual);
 
-/*
 async function buscarImg(genero) {
+  async function buscarImg(genero) {
     const response = await fetch(`https://randomuser.me/api/?gender=${gender}`);
     const imgFuncionario = await genero.json();
     document.querySelector("imgFuncionario").
@@ -49,5 +58,20 @@ async function anterior() {
         idAtual--;
         await buscarFuncionario(idAtual);
     }
+/*    
+}  const response = await fetch(`https://randomuser.me/api/?gender=${genero}`);
+    const imgFuncionario = await response.json();
+    return imgFuncionario;
+} 
+
+function proximo() {
+    idAtual++;
+    buscarFuncionario(idAtual);
 }
-*/
+
+function anterior() {
+    if (idAtual > 1) {
+        idAtual--;
+        buscarFuncionario(idAtual);
+    }
+}
