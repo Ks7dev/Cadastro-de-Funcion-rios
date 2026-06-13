@@ -14,18 +14,23 @@ const botaoAnterior = document.querySelector("#botao-anterior");
 async function buscarFuncionario(id) {
     const response = await fetch(`https://dummyjson.com/users/${id}`);
     const funcionario = await response.json();
+    const imagemFuncionario = await buscarImg(funcionario.gender);
 
     funcionarioNome.textContent = `${funcionario.firstName} ${funcionario.lastName}`;
     funcionarioCargo.textContent = `Cargo: ${funcionario.company.title}`;
     funcionarioDepto.textContent = `Depto: ${funcionario.company.department}`;
     funcionarioEmail.textContent = `Email: ${funcionario.email}`;
     funcionarioId.textContent = `ID: ${funcionario.id}`;
+    funcionarioImagem.src = imagemFuncionario;
+    funcionarioImagem.alt = `Foto de ${funcionario.firstName} ${funcionario.lastName}`;
     idAtual = funcionario.id;
     campoId.value = funcionario.id;
 }
 
 async function buscarImg(genero) {
-    return;
+    const response = await fetch(`https://randomuser.me/api/?gender=${genero}`);
+    const imgFuncionario = await response.json();
+    return imgFuncionario.results[0].picture.large;
 }
 
 async function proximo() {
